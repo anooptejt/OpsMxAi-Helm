@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "opsmxai.fullname" . }}-ui
+  labels:
+    {{- include "opsmxai.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount.ui }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "opsmxai.name" . }}
+      app.kubernetes.io/component: ui
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "opsmxai.name" . }}
+        app.kubernetes.io/component: ui
+    spec:
+      containers:
+        - name: ui
+          image: "{{ .Values.image.ui.repository }}:{{ .Values.image.ui.tag }}"
+          imagePullPolicy: {{ .Values.image.ui.pullPolicy }}
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: {{ include "opsmxai.fullname" . }}-config
+            - secretRef:
+                name: {{ include "opsmxai.fullname" . }}-secret
+

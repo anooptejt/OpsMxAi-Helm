@@ -1,0 +1,65 @@
+image:
+  ui:
+    repository: ghcr.io/your-org/opsmxai-ui
+    tag: latest
+    pullPolicy: IfNotPresent
+  backend:
+    repository: ghcr.io/your-org/opsmxai-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+
+replicaCount:
+  ui: 1
+  backend: 1
+
+service:
+  ui:
+    type: ClusterIP
+    port: 3000
+  backend:
+    type: ClusterIP
+    port: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: opsmxai.local
+      paths:
+        - path: /
+          pathType: Prefix
+          service: ui
+  tls: []
+
+env:
+  # Non-sensitive env go to ConfigMap
+  NEXTAUTH_URL: "http://opsmxai.local"
+  UI_BASE_URL: "http://opsmxai.local"
+  BACKEND_URL: "http://opsmxai-backend:8080"
+  PINECONE_INDEX: "devops-chat"
+  PINECONE_HOST: ""
+  OPENAI_MODEL: "gpt-4o-mini"
+  OPENAI_EMBED_MODEL: "text-embedding-3-small"
+  ARGOCD_INSECURE: "false"
+  SPINNAKER_INSECURE: "false"
+  LOCAL_USERNAME: "admin@example.com"
+
+secretEnv:
+  # Sensitive env go to Secret
+  NEXTAUTH_SECRET: ""
+  GEMINI_API_KEY: ""
+  OPENAI_API_KEY: ""
+  PINECONE_API_KEY: ""
+  SLACK_SIGNING_SECRET: ""
+  SLACK_BOT_TOKEN: ""
+  GH_TOKEN: ""
+  LOCAL_PASSWORD_HASH: "" # or set LOCAL_PASSWORD and hash at runtime in entrypoint
+  ENCRYPTION_KEY: "" # base64 or hex (32 bytes)
+
+resources: {}
+
+nodeSelector: {}
+affinity: {}
+tolerations: []
+

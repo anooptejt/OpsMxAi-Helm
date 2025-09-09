@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "opsmxai.fullname" . }}-config
+  labels:
+    {{- include "opsmxai.labels" . | nindent 4 }}
+data:
+  NEXTAUTH_URL: {{ .Values.env.NEXTAUTH_URL | quote }}
+  UI_BASE_URL: {{ .Values.env.UI_BASE_URL | quote }}
+  BACKEND_URL: {{ .Values.env.BACKEND_URL | quote }}
+  PINECONE_INDEX: {{ .Values.env.PINECONE_INDEX | quote }}
+  PINECONE_HOST: {{ .Values.env.PINECONE_HOST | quote }}
+  OPENAI_MODEL: {{ .Values.env.OPENAI_MODEL | quote }}
+  OPENAI_EMBED_MODEL: {{ .Values.env.OPENAI_EMBED_MODEL | quote }}
+  ARGOCD_INSECURE: {{ .Values.env.ARGOCD_INSECURE | quote }}
+  SPINNAKER_INSECURE: {{ .Values.env.SPINNAKER_INSECURE | quote }}
+  LOCAL_USERNAME: {{ .Values.env.LOCAL_USERNAME | quote }}
+
